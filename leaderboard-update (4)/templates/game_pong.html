@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pong</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <h1>Pong</h1>
+    <p>Move your paddle (left) with <strong>W / S</strong> or <strong>&uarr; / &darr;</strong>, or with the mouse or by dragging on touch screens. Press <strong>Space</strong> to start. First to 7 wins!</p>
+
+    <canvas id="pong-canvas" class="game-canvas" width="800" height="600"></canvas>
+
+    <p class="game-hint">Leaderboard score (wins only): 500 + 100 per point of winning margin; ties are broken by faster time.</p>
+
+    <p class="game-hint">Music: <span id="music-status">Sunny Pixel Overworld</span> &mdash; keys 1-5 switch tracks, M mutes.</p>
+
+    <div id="leaderboard" data-game="pong"></div>
+
+    <a href="/">Back to Home</a>
+
+    <script src="{{ url_for('static', filename='js/music.js') }}"
+            data-static-base="{{ url_for('static', filename='') }}"></script>
+    <script src="{{ url_for('static', filename='js/pong.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/transitions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/buttons.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/wallpaper.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arcade Breakout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <h1>Super Breakout Deluxe: Arcade Mode</h1>
+    <p>Move the paddle with <strong>&larr; &rarr;</strong> or <strong>A / D</strong> (or drag with mouse/touch). Press <strong>Space</strong> to start. Catch power-ups: W = wide paddle, S = slow, + = extra life, 2X = multi-ball.</p>
+
+    <canvas id="breakout-canvas" class="game-canvas" width="800" height="600"
+            data-static-base="{{ url_for('static', filename='') }}"></canvas>
+
+    <p class="game-hint">Music: keys 1-5 switch tracks, M mutes.</p>
+
+    <div id="leaderboard" data-game="arcade"></div>
+
+    <a href="/">Back to Home</a>
+
+    <script src="{{ url_for('static', filename='js/music.js') }}"
+            data-static-base="{{ url_for('static', filename='') }}" data-keys="off"></script>
+    <script src="{{ url_for('static', filename='js/arcade_breakout.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/transitions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/buttons.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/wallpaper.js') }}"></script>
+</body>
+</html>

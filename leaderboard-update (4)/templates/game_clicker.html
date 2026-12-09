@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Click Rush</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <h1>Click Rush</h1>
+    <p>You have <strong>60 seconds</strong>. Click the big button to earn coins, then spend them on upgrades that earn even more. Your score is the total number of coins you earn.</p>
+
+    <div id="clicker" class="clicker">
+        <div class="ck-stats">
+            <div class="ck-stat" id="ck-time-box"><span>Time left</span><b id="ck-time">60</b></div>
+            <div class="ck-stat"><span>Coins</span><b id="ck-coins">0</b></div>
+            <div class="ck-stat"><span>Per click</span><b id="ck-per-click">1</b></div>
+            <div class="ck-stat"><span>Per second</span><b id="ck-per-sec">0</b></div>
+        </div>
+
+        <div class="ck-wrap idle" id="ck-wrap">
+            <button id="ck-big" class="ck-big" type="button" data-no-ripple><span id="ck-big-label">Click to start</span></button>
+            <div id="ck-fx" class="ck-fx"></div>
+        </div>
+
+        <p id="ck-msg" class="ck-msg" aria-live="polite">Click the big button to start the 60-second round!</p>
+        <button id="ck-again" class="btn" type="button" hidden>Play again</button>
+
+        <div id="ck-shop" class="ck-shop"></div>
+    </div>
+
+    <p class="game-hint">Music: <span id="music-status">Sunny Pixel Overworld</span> &mdash; keys 1-5 switch tracks, M mutes.</p>
+    <p class="game-hint">Leaderboard score: total coins earned in one 60-second round.</p>
+
+    <div id="leaderboard" data-game="clicker"></div>
+
+    <a href="/">Back to Home</a>
+
+    <script src="{{ url_for('static', filename='js/clicker.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/music.js') }}"
+            data-static-base="{{ url_for('static', filename='') }}"></script>
+    <script src="{{ url_for('static', filename='js/leaderboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/transitions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/buttons.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/wallpaper.js') }}"></script>
+</body>
+</html>

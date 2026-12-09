@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include '_nav.html' %}
+
+    <h1>Leaderboard</h1>
+
+    <div class="leaderboard-grid">
+        {% for board in boards %}
+        <section class="leaderboard">
+            <h2>{{ board.title }}</h2>
+            <ol class="leaderboard-list">
+                {% for s in board.scores %}
+                <li><span class="lb-name">{{ s.name }}</span><span class="lb-score">{{ s.score }}</span><span class="lb-time">{{ s.time_ms|mmss }}</span></li>
+                {% else %}
+                <li class="leaderboard-empty">No scores yet.</li>
+                {% endfor %}
+            </ol>
+            <a class="btn" href="/game/{{ board.slug }}">Play {{ board.title }}</a>
+        </section>
+        {% endfor %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/transitions.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/buttons.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/clock.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/wallpaper.js') }}"></script>
+</body>
+</html>
